@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Customized MCA Entrance Exam Study Plan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* slate-50 */
+            color: #334155; /* slate-700 */
+        }
+        .phase-title {
+            background: linear-gradient(to right, #4f46e5, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .accordion-header {
+            cursor: pointer;
+            transition: background-color 0.2s ease-in-out;
+        }
+        .accordion-header:hover {
+            background-color: #f1f5f9; /* slate-100 */
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out, padding-top 0.5s ease-in-out, padding-bottom 0.5s ease-in-out;
+        }
+        .accordion-content.open {
+            max-height: 2000px; /* Generous max height */
+        }
+        .task-item input:checked + label {
+            text-decoration: line-through;
+            color: #94a3b8; /* slate-400 */
+        }
+        /* Timetable Styles */
+        .timetable {
+            width: 100%;
+            border-collapse: collapse;
+            overflow: hidden;
+        }
+        .timetable th, .timetable td {
+            border: 1px solid #e2e8f0; /* slate-200 */
+            padding: 1rem;
+            text-align: left;
+            vertical-align: top;
+            min-width: 180px;
+        }
+        .timetable th {
+            background-color: #f1f5f9; /* slate-100 */
+            color: #475569; /* slate-600 */
+            font-weight: 600;
+        }
+        .timetable .time-slot-header {
+            font-weight: 600;
+            color: #475569; /* slate-600 */
+            width: 130px;
+            min-width: 130px;
+        }
+        .timetable .time-slot-cell {
+            font-weight: 600;
+            color: #64748b; /* slate-500 */
+        }
+        .timetable .today {
+             background-color: #eef2ff; /* indigo-50 */
+             border-left: 4px solid #4f46e5;
+             border-right: 4px solid #4f46e5;
+        }
+        .timetable .today th {
+            border-top: 4px solid #4f46e5;
+        }
+         .timetable tr:last-child .today {
+            border-bottom: 4px solid #4f46e5;
+        }
+        .timetable-container {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.75rem;
+        }
+        .timetable-task input[type="checkbox"] {
+            height: 1.125rem;
+            width: 1.125rem;
+            accent-color: #4f46e5;
+            margin-top: 2px;
+        }
+        .timetable-task {
+            display: flex;
+            align-items: flex-start;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-7xl mx-auto">
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-slate-900">Your Customized MCA Study Plan</h1>
+            <p class="mt-4 text-lg text-slate-500">A modern, interactive timetable to guide your daily preparation.</p>
+        </header>
+
+        <!-- Phase 1: WB JECA -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold mb-6 text-center phase-title">Phase 1: Intensive WB JECA Preparation</h2>
+            <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                <h3 class="text-2xl font-semibold mb-1 text-slate-800">Weekly Timetable <span class="text-base font-normal text-slate-500">(August 2025)</span></h3>
+                <p class="text-slate-500 mb-6">A focused one-month sprint for the new WB JECA syllabus.</p>
+                <div id="timetable-jeca" class="timetable-container">
+                    <!-- JECA Timetable will be dynamically inserted here -->
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8 mt-8">
+                 <div class="accordion-header flex justify-between items-center p-4 rounded-lg" onclick="toggleAccordion(this)">
+                    <h3 class="text-2xl font-semibold text-slate-800"><i class="fas fa-book-open mr-3 text-indigo-500"></i>WB JECA Syllabus Highlights</h3>
+                    <i class="fas fa-chevron-down text-xl text-slate-500 transition-transform"></i>
+                </div>
+                <div class="accordion-content">
+                    <div id="jeca-syllabus" class="pt-4">
+                        <!-- Syllabus items will be dynamically inserted here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Phase 2: Comprehensive -->
+        <section>
+            <h2 class="text-3xl font-bold mb-6 text-center phase-title">Phase 2: Comprehensive Preparation</h2>
+             <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                 <h3 class="text-2xl font-semibold mb-1 text-slate-800">Weekly Timetable <span class="text-base font-normal text-slate-500">(From Sept 2025)</span></h3>
+                 <p class="text-slate-500 mb-6">A marathon plan for NIMCET, CUET, MAH CET, and other national exams.</p>
+                <div id="timetable-comprehensive" class="timetable-container">
+                    <!-- Comprehensive Timetable will be dynamically inserted here -->
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8 mt-8">
+                 <div class="accordion-header flex justify-between items-center p-4 rounded-lg" onclick="toggleAccordion(this)">
+                    <h3 class="text-2xl font-semibold text-slate-800"><i class="fas fa-layer-group mr-3 text-purple-500"></i>Syllabus Modules (All Exams)</h3>
+                    <i class="fas fa-chevron-down text-xl text-slate-500 transition-transform"></i>
+                </div>
+                <div class="accordion-content">
+                    <div id="comprehensive-syllabus" class="pt-4">
+                        <!-- Comprehensive syllabus modules will be dynamically inserted here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // --- DATA (Unchanged) ---
+        const jecaSchedule = {
+            "Monday": [
+                { slot: "Morning 1 (9-11am)", subject: "C Programming", topic: "Pointers (Basics, Arithmetic, Pointers & Arrays)" },
+                { slot: "Morning 2 (11-1pm)", subject: "Data Structure", topic: "Searching & Sorting Algorithms" },
+                { slot: "Evening 1 (6-7:30pm)", subject: "Logical Reasoning", topic: "Data Interpretation (Tables, Bar Graphs)" },
+                { slot: "Evening 2 (8-10pm)", subject: "Mock Test", topic: "JECA Mock Test / Previous Year Paper Analysis" }
+            ],
+            "Tuesday": [
+                { slot: "Morning 1 (9-11am)", subject: "OOP", topic: "Classes, Constructors, Overloading, Pointers to classes" },
+                { slot: "Morning 2 (11-1pm)", subject: "Computer Network", topic: "OSI/TCP-IP models, Routing algorithms" },
+                { slot: "Evening 1 (6-7:30pm)", subject: "Unix", topic: "Commands: ls, ps, pwd, mv, cp, touch, cat" },
+                { slot: "Evening 2 (8-10pm)", subject: "Mock Test", topic: "Analyze a section of a previous test" }
+            ],
+            "Wednesday": [
+                { slot: "Morning 1 (9-11am)", subject: "C Programming", topic: "Functions, Structures & Unions" },
+                { slot: "Morning 2 (11-1pm)", subject: "Data Structure", topic: "Stacks & Queues (Array/Linked List implementation)" },
+                { slot: "Evening 1 (6-7:30pm)", subject: "Logical Reasoning", topic: "Reasoning Puzzles (Seating Arrangements, Blood Relations)" },
+                { slot: "Evening 2 (8-10pm)", subject: "Mock Test", topic: "JECA Mock Test / Previous Year Paper Analysis" }
+            ],
+            "Thursday": [
+                { slot: "Morning 1 (9-11am)", subject: "OOP", topic: "Inheritance, Polymorphism, Virtual Members, Abstract base class" },
+                { slot: "Morning 2 (11-1pm)", subject: "Operating System", topic: "Process, Thread, CPU Scheduling" },
+                { slot: "Evening 1 (6-7:30pm)", subject: "Unix", topic: "Commands: sort, diff, wc, grep, find, vi editor" },
+                { slot: "Evening 2 (8-10pm)", subject: "Mock Test", topic: "Analyze a section of a previous test" }
+            ],
+            "Friday": [
+                { slot: "Morning 1 (9-11am)", subject: "C Programming", topic: "File Handling & Command Line Arguments" },
+                { slot: "Morning 2 (11-1pm)", subject: "DBMS", topic: "ER diagram, Relational Algebra, SQL basics" },
+                { slot: "Evening 1 (6-7:30pm)", subject: "Logical Reasoning", topic: "Data Interpretation (Pie Charts, Line Graphs)" },
+                { slot: "Evening 2 (8-10pm)", subject: "Mock Test", topic: "JECA Mock Test / Previous Year Paper Analysis" }
+            ],
+            "Saturday": [
+                { slot: "Morning 1 (9-11am)", subject: "Software Engineering", topic: "Process Models, Requirements Engineering" },
+                { slot: "Morning 2 (11-1pm)", subject: "Machine Learning", topic: "Classification, Decision Tree Learning" },
+                { slot: "Evening 1 (6-7:30pm)", subject: "Unix", topic: "Shell scripting basics, wildcards" },
+                { slot: "Evening 2 (8-10pm)", subject: "Mock Test", topic: "Analyze a section of a previous test" }
+            ],
+            "Sunday": [
+                { slot: "Morning 1 (10-12pm)", subject: "Weak Topic Revision", topic: "Focus on topics identified from mock tests" },
+                { slot: "Morning 2 (12-2pm)", subject: "Weak Topic Revision", topic: "Continued revision" },
+                { slot: "Evening 1 (5-8pm)", subject: "Full Mock Test", topic: "Comprehensive JECA Mock Test (Simulate exam)" },
+                { slot: "Evening 2 (8-10pm)", subject: "Analysis", topic: "Detailed analysis of the mock test" }
+            ]
+        };
+        const jecaTimeSlots = ["Morning 1 (9-11am)", "Morning 2 (11-1pm)", "Evening 1 (6-7:30pm)", "Evening 2 (8-10pm)"];
+
+        const comprehensiveSchedule = {
+            "Monday": [ { slot: "Morning", subject: "Mathematics", topic: "Algebra & Set Theory" }, { slot: "Afternoon", subject: "Computer Awareness", topic: "Data Structures" }, { slot: "Evening", subject: "Logical Reasoning", topic: "Puzzles, Critical Reasoning" } ],
+            "Tuesday": [ { slot: "Morning", subject: "Mathematics", topic: "Coordinate Geometry" }, { slot: "Afternoon", subject: "Computer Awareness", topic: "Operating Systems" }, { slot: "Evening", subject: "Mock Test", topic: "NIMCET / CUET PG Mock Analysis" } ],
+            "Wednesday": [ { slot: "Morning", subject: "Mathematics", topic: "Calculus" }, { slot: "Afternoon", subject: "Computer Awareness", topic: "DBMS" }, { slot: "Evening", subject: "General English", topic: "Grammar, Vocabulary" } ],
+            "Thursday": [ { slot: "Morning", subject: "Mathematics", topic: "Probability & Statistics" }, { slot: "Afternoon", subject: "Computer Awareness", topic: "Computer Networks" }, { slot: "Evening", subject: "Mock Test", topic: "MAH MCA CET Mock Analysis" } ],
+            "Friday": [ { slot: "Morning", subject: "Mathematics", topic: "Vectors & Trigonometry" }, { slot: "Afternoon", subject: "Computer Awareness", topic: "Revision of week's topics" }, { slot: "Evening", subject: "General English", topic: "Reading Comprehension" } ],
+            "Saturday": [ { slot: "Morning", subject: "Maths Revision", topic: "Revision of week's topics or weak areas" }, { slot: "Afternoon", subject: "Sectional Tests", topic: "Timed tests for Maths, Reasoning, or Computers" }, { slot: "Evening", subject: "Relax / Hobby", topic: "Take a break to recharge" } ],
+            "Sunday": [ { slot: "Morning", subject: "Full Mock Test", topic: "Choose a different exam each week" }, { slot: "Afternoon", subject: "Analysis & GK", topic: "Detailed mock analysis & Current Affairs" }, { slot: "Evening", subject: "Plan for next week", topic: "Set goals for the upcoming week" } ]
+        };
+        const comprehensiveTimeSlots = ["Morning", "Afternoon", "Evening"];
+        
+        const jecaSyllabus = { "C Programming": ["Variables and Data types", "IO Operations", "Operators", "Control Flow", "Functions", "Array", "Pointers", "String Handling", "Structures", "Files Handling", "Command Line Arguments"], "Object Oriented Programming": ["Data Types", "Control Flow", "Functions", "Pointers", "Structures", "Class", "Constructors", "Overloading", "Inheritance", "Polymorphism", "Virtual Members", "Templates", "Namespace"], "Unix": ["Commands (ls, ps, pwd, mv, cp, etc.)", "vi editor", "shell", "wildcard", "shell script"], "Data Structure": ["Searching", "Sorting", "Stack", "Queue", "Linked List", "Tree", "Graph"], "Introduction of Computers": ["Bus structure", "Basic I/O", "Interrupt", "DMA", "RAM, ROM", "Pipeline"], "Operating System": ["Process", "Thread", "CPU Scheduling", "Deadlock", "Synchronization", "Memory Management", "File Management"], "Computer Network": ["Networking concepts", "OSI/TCP-IP models", "Routing algorithms", "IP, UDP & TCP", "IPv4/IPv6", "Application protocols", "Network Security"], "Database Management System": ["ER diagram", "Relational Algebra & Calculus", "SQL", "Normalization", "Transactions", "Indexing"], "Software Engineering": ["Process Models", "Software Requirements", "System Models", "Design Engineering", "Testing Strategies", "Risk management"], "Machine Learning": ["Classification", "Decision Tree Learning", "Artificial Neural Networks", "Support Vector Machines", "Clustering", "Hidden Markov Models"] };
+        const comprehensiveSyllabus = { "Mathematics": ["Algebra & Set Theory", "Coordinate Geometry & Vectors", "Calculus", "Probability & Statistics", "Advanced Topics (Linear Programming, etc.)"], "Computer Awareness": ["Computer Basics & Data Representation", "Programming Fundamentals (C/C++)", "Data Structures", "Operating Systems", "DBMS", "Computer Networks"], "Logical Reasoning": ["Verbal Reasoning", "Non-Verbal Reasoning", "Data Interpretation", "Puzzles & Arrangements", "Critical Reasoning"], "General English": ["Grammar", "Vocabulary", "Reading Comprehension", "Business & Computer Terminology"], "General Knowledge": ["National & International Events", "Awards & Honors", "Books & Authors", "Basic Indian Economy/Polity"] };
+        
+        // --- STATE MANAGEMENT ---
+        let progress = JSON.parse(localStorage.getItem('mcaProgressV2')) || {};
+
+        function saveProgress() {
+            localStorage.setItem('mcaProgressV2', JSON.stringify(progress));
+        }
+
+        // --- RENDERING ---
+        function createTimetableCell(task, phase, day, slot) {
+            if (!task) return '<div></div>';
+            const taskId = `${phase}-${day.replace(/\s+/g, '-')}-${slot.replace(/\s+/g, '-')}`;
+            const isChecked = progress[taskId] ? 'checked' : '';
+            return `
+                <div class="timetable-task">
+                    <input type="checkbox" id="${taskId}" class="flex-shrink-0" ${isChecked} onchange="toggleTask('${taskId}')">
+                    <label for="${taskId}" class="flex-1 transition-colors ml-3">
+                        <span class="font-semibold text-indigo-600 block">${task.subject}</span>
+                        <p class="text-sm text-slate-500">${task.topic}</p>
+                    </label>
+                </div>
+            `;
+        }
+
+        function renderTimetable(containerId, scheduleData, timeSlots, phase) {
+            const container = document.getElementById(containerId);
+            const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+            const currentDayIndex = new Date().getDay();
+            const today = days[(currentDayIndex + 6) % 7];
+            
+            let tableHTML = '<table class="timetable"><thead><tr><th class="time-slot-header">Time</th>';
+            days.forEach(day => {
+                tableHTML += `<th class="${day === today ? 'today' : ''}">${day}</th>`;
+            });
+            tableHTML += '</tr></thead><tbody>';
+            timeSlots.forEach(slot => {
+                tableHTML += '<tr>';
+                tableHTML += `<td class="time-slot-cell">${slot}</td>`;
+                days.forEach(day => {
+                    const task = scheduleData[day]?.find(t => t.slot === slot);
+                    tableHTML += `<td class="${day === today ? 'today' : ''}">${createTimetableCell(task, phase, day, slot)}</td>`;
+                });
+                tableHTML += '</tr>';
+            });
+            tableHTML += '</tbody></table>';
+            container.innerHTML = tableHTML;
+        }
+        
+        function createSyllabusItem(topic, phase, subject, index) {
+            const taskId = `${phase}-syllabus-${subject.replace(/\s+/g, '-')}-${index}`;
+            const isChecked = progress[taskId] ? 'checked' : '';
+            return `
+                <div class="task-item flex items-center space-x-3 p-2 rounded-md hover:bg-slate-50">
+                    <input type="checkbox" id="${taskId}" class="h-4 w-4 rounded accent-indigo-500" ${isChecked} onchange="toggleTask('${taskId}')">
+                    <label for="${taskId}" class="flex-1 transition-colors text-slate-600">${topic}</label>
+                </div>
+            `;
+        }
+        
+        function renderSyllabus(syllabusData, containerId, phase) {
+            const container = document.getElementById(containerId);
+            let html = '<div class="space-y-4">';
+            for (const subject in syllabusData) {
+                html += `
+                    <div>
+                        <div class="accordion-header flex justify-between items-center p-3 rounded-lg" onclick="toggleAccordion(this)">
+                            <h4 class="text-lg font-semibold text-slate-700">${subject}</h4>
+                            <i class="fas fa-plus text-slate-500 transition-transform"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="pt-2 pl-4 border-l-2 border-slate-200 ml-3">
+                                ${syllabusData[subject].map((topic, index) => createSyllabusItem(topic, phase, subject, index)).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        // --- INTERACTIVITY ---
+        function toggleAccordion(headerElement) {
+            const content = headerElement.nextElementSibling;
+            const icon = headerElement.querySelector('i.fas');
+            const isOpen = content.classList.contains('open');
+            
+            // Close all accordions within the same parent container
+            headerElement.closest('.space-y-4, .bg-white').querySelectorAll('.accordion-content.open').forEach(openContent => {
+                if(openContent !== content) {
+                    openContent.classList.remove('open');
+                    openContent.style.maxHeight = null;
+                    const otherIcon = openContent.previousElementSibling.querySelector('i.fas');
+                    otherIcon.classList.remove('fa-minus');
+                    otherIcon.classList.add('fa-plus');
+                    otherIcon.classList.remove('rotate-180');
+                }
+            });
+
+            // Toggle the clicked accordion
+            if (isOpen) {
+                content.classList.remove('open');
+                content.style.maxHeight = null;
+                icon.classList.remove('fa-minus', 'rotate-180');
+                icon.classList.add('fa-plus');
+            } else {
+                content.classList.add('open');
+                content.style.maxHeight = content.scrollHeight + "px";
+                icon.classList.remove('fa-plus');
+                icon.classList.add('fa-minus', 'rotate-180');
+            }
+        }
+
+        function toggleTask(taskId) {
+            progress[taskId] = !progress[taskId];
+            saveProgress();
+        }
+        
+        // --- INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            renderTimetable('timetable-jeca', jecaSchedule, jecaTimeSlots, 'jeca');
+            renderTimetable('timetable-comprehensive', comprehensiveSchedule, comprehensiveTimeSlots, 'comp');
+            renderSyllabus(jecaSyllabus, 'jeca-syllabus', 'jeca');
+            renderSyllabus(comprehensiveSyllabus, 'comprehensive-syllabus', 'comp');
+        });
+    </script>
+</body>
+</html>
